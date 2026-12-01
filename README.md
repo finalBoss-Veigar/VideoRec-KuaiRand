@@ -1,5 +1,7 @@
 # VideoRec · 一次短视频曝光后，用户会点赞吗？
 
+想先接手项目，可以先从公开表恢复验证集选模，再核对 AUC、LogLoss 和 AP 的差值与区间。约几分钟，只用 Python 标准库。[亲自复算并核对结果](docs/RECHECK_STAGE.md)
+
 在 KuaiRand-Pure 的 50,000 次真实曝光上，比较逻辑回归、DeepFM 和多任务模型对点赞的预测。每个模型都用过去的数据训练，再预测后续曝光。十种设置各跑三个种子，按验证集点赞 LogLoss 选出小容量 Shared-Bottom。它在测试集上的 AUC 从逻辑回归的 **0.620100 升至 0.664556**，而 AP 从 **0.068544 降至 0.065612**。[验证选择记录](docs/evidence/stage_20261117_resume/selection.json) · [完整指标](docs/evidence/stage_20261117_resume/all_metrics.csv)
 
 ## 从数据到模型选择
